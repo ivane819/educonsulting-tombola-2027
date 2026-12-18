@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grande Tombola de Noël & Nouvel An | Educonsulting</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Conteneur des confettis animés -->
+    <div id="confetti-container" aria-hidden="true"></div>
+
+    <!-- En-tête / Navigation -->
+    <header class="navbar">
+      <div class="container nav-content">
+        <div class="logo">
+          <span class="logo-icon">🎓</span>
+          <span class="logo-text">Edu<span class="gold">consulting</span></span>
+        </div>
+        <a href="#formulaire" class="btn btn-gold btn-sm"
+          >Participer maintenant</a
+        >
+      </div>
+    </header>
+
+    <!-- Section Hero -->
+    <section class="hero">
+      <div class="container hero-content">
+        <span class="badge-promo"
+          >🎄 Opération Spéciale Noël & Nouvel An 🎊</span
+        >
+        <h1>
+          Tentez votre chance !<br /><span class="gold"
+            >Gagnez -50% sur vos frais d'accompagnement</span
+          >
+        </h1>
+        <p class="hero-subtitle">
+          Vous pouvez être l’heureux gagnant de notre grande tombola pour
+          réaliser votre projet d'études ou de voyage à l'étranger.
+        </p>
+
+        <!-- Compte à rebours jusqu'au 31 janvier 2027 -->
+        <div class="countdown-box">
+          <p class="countdown-label">
+            Fin de la promotion le 31 Janvier 2027 :
+          </p>
+          <div class="countdown" id="countdown">
+            <div class="time-unit">
+              <span id="days">00</span><small>Jours</small>
+            </div>
+            <div class="time-unit">
+              <span id="hours">00</span><small>Heures</small>
+            </div>
+            <div class="time-unit">
+              <span id="minutes">00</span><small>Min</small>
+            </div>
+            <div class="time-unit">
+              <span id="seconds">00</span><small>Sec</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#formulaire" class="btn btn-primary btn-lg"
+            >Je tente ma chance 🎊</a
+          >
+          <a href="#destinations" class="btn btn-outline btn-lg"
+            >Voir les destinations</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Le Cadeau mis en jeu -->
+    <section class="section prize-section">
+      <div class="container">
+        <div class="prize-card">
+          <div class="prize-icon">🎁</div>
+          <div class="prize-text">
+            <h2>Le Cadeau Mis en Jeu</h2>
+            <p>
+              Une réduction exceptionnelle de
+              <strong>50% sur les frais d'accompagnement</strong> Educonsulting
+              pour votre destination de rêve. Un suivi complet, transparent et
+              personnalisé de votre dossier jusqu'au départ !
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Les 4 Destinations -->
+    <section class="section" id="destinations">
+      <div class="container">
+        <h2 class="section-title">Nos 4 Destinations Proposées</h2>
+        <p class="section-subtitle">
+          Choisissez le pays qui correspond à votre projet académique ou
+          professionnel.
+        </p>
+
+        <div class="grid-4">
+          <div class="dest-card">
+            <div class="flag">🇫🇷</div>
+            <h3>France</h3>
+          </div>
+          <div class="dest-card">
+            <div class="flag">🇨🇦</div>
+            <h3>Canada</h3>
+          </div>
+          <div class="dest-card">
+            <div class="flag">🇨🇳</div>
+            <h3>Chine</h3>
+          </div>
+          <div class="dest-card">
+            <div class="flag">🇧🇪</div>
+            <h3>Belgique</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Conditions de participation -->
+    <section class="section bg-light">
+      <div class="container">
+        <h2 class="section-title">Conditions de Participation</h2>
+        <div class="conditions-grid">
+          <div class="condition-item">
+            ✅ Avoir un projet d'études ou de voyage vers l'une de nos 4
+            destinations.
+          </div>
+          <div class="condition-item">
+            ✅ Remplir le formulaire ci-dessous avec des informations exactes et
+            complètes.
+          </div>
+          <div class="condition-item">
+            ✅ Une seule inscription est autorisée par participant.
+          </div>
+          <div class="condition-item">
+            ✅ Participer avant la clôture fixée au
+            <strong>31 janvier 2027 à 23h59</strong>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Formulaire d'inscription -->
+    <section class="section" id="formulaire">
+      <div class="container">
+        <div class="form-wrapper">
+          <h2 class="section-title">Formulaire d'Inscription à la Tombola</h2>
+          <p class="section-subtitle">
+            Remplissez soigneusement les 3 parties ci-dessous pour valider votre
+            participation.
+          </p>
+
+          <form id="tombola-form">
+            <!-- Partie 1 : Informations personnelles -->
+            <div class="form-group-section">
+              <h3>1. Informations personnelles</h3>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="nom">Nom *</label>
+                  <input
+                    type="text"
+                    id="nom"
+                    name="nom"
+                    required
+                    placeholder="Ex: Dupont"
+                  />
+                </div>
+                <div class="field">
+                  <label for="prenom">Prénom *</label>
+                  <input
+                    type="text"
+                    id="prenom"
+                    name="prenom"
+                    required
+                    placeholder="Ex: Jean"
+                  />
+                </div>
+                <div class="field">
+                  <label for="age">Âge *</label>
+                  <input
+                    type="number"
+                    id="age"
+                    name="age"
+                    min="15"
+                    max="75"
+                    required
+                    placeholder="Ex: 22"
+                  />
+                </div>
+                <div class="field">
+                  <label for="profession"
+                    >Profession ou activité actuelle *</label
+                  >
+                  <input
+                    type="text"
+                    id="profession"
+                    name="profession"
+                    required
+                    placeholder="Ex: Étudiant, Ingénieur..."
+                  />
+                </div>
+                <div class="field">
+                  <label for="telephone"
+                    >Numéro de téléphone (WhatsApp) *</label
+                  >
+                  <input
+                    type="tel"
+                    id="telephone"
+                    name="telephone"
+                    required
+                    placeholder="Ex: +237 690036959"
+                  />
+                </div>
+                <div class="field">
+                  <label for="email">Adresse e-mail *</label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    placeholder="exemple@email.com"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Partie 2 : Informations académiques et professionnelles -->
+            <div class="form-group-section">
+              <h3>2. Informations académiques et professionnelles</h3>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="diplome">Dernier diplôme obtenu *</label>
+                  <input
+                    type="text"
+                    id="diplome"
+                    name="diplome"
+                    required
+                    placeholder="Ex: Baccalauréat, Licence..."
+                  />
+                </div>
+                <div class="field">
+                  <label for="etablissement"
+                    >École ou établissement fréquenté (pour les
+                    étudiants)</label
+                  >
+                  <input
+                    type="text"
+                    id="etablissement"
+                    name="etablissement"
+                    placeholder="Ex: Université de Douala"
+                  />
+                </div>
+              </div>
+              <div class="field">
+                <label for="domaine">Domaine d'activité *</label>
+                <input
+                  type="text"
+                  id="domaine"
+                  name="domaine"
+                  required
+                  placeholder="Ex: Informatique, Finance, Santé..."
+                />
+              </div>
+            </div>
+
+            <!-- Partie 3 : Informations relatives au projet -->
+            <div class="form-group-section">
+              <h3>3. Informations relatives au projet</h3>
+              <div class="field">
+                <label for="destination">Pays souhaité *</label>
+                <select id="destination" name="destination" required>
+                  <option value="">-- Choisissez une destination --</option>
+                  <option value="France">🇫🇷 France</option>
+                  <option value="Canada">🇨🇦 Canada</option>
+                  <option value="Chine">🇨🇳 Chine</option>
+                  <option value="Belgique">🇧🇪 Belgique</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="projet"
+                  >Description personnelle et présentation du projet *</label
+                >
+                <textarea
+                  id="projet"
+                  name="projet"
+                  rows="4"
+                  required
+                  placeholder="Présentez-vous brièvement et décrivez votre projet d'études ou de voyage..."
+                ></textarea>
+              </div>
+              <div class="field">
+                <label for="motivation"
+                  >Pourquoi pensez-vous devoir être choisi comme gagnant de
+                  cette promotion ? *</label
+                >
+                <textarea
+                  id="motivation"
+                  name="motivation"
+                  rows="4"
+                  required
+                  placeholder="Expliquez vos motivations et pourquoi cette réduction de 50% vous serait utile..."
+                ></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg">
+              Valider ma participation à la Tombola 🎊
+            </button>
+          </form>
+
+          <!-- Message de confirmation -->
+          <div id="success-message" class="success-box hidden">
+            <div class="success-icon">🎉</div>
+            <h3>Félicitations ! Votre inscription est enregistrée.</h3>
+            <p>
+              Bonne chance pour le tirage au sort ! Notre équipe vous contactera
+              si vous êtes l'heureux gagnant.
+            </p>
+            <button id="new-entry-btn" class="btn btn-outline-dark btn-sm">
+              Inscrire une autre personne
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pied de page -->
+    <footer class="footer">
+      <div class="container footer-content">
+        <div>
+          <h4>Educonsulting</h4>
+          <p>
+            Makepe (Cour Suprême, près du Supermarché Domino), Douala, Cameroun
+          </p>
+          <p>© 2026-2027 Educonsulting. Tous droits réservés.</p>
+        </div>
+        <div class="footer-links">
+          <a
+            href="https://wa.me/237690036959"
+            target="_blank"
+            class="btn btn-gold btn-sm"
+            >💬 Nous contacter sur WhatsApp</a
+          >
+          <button id="open-admin-btn" class="admin-trigger">
+            🔒 Espace Admin
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Modale Connexion Admin -->
+    <div id="admin-login-modal" class="modal hidden">
+      <div class="modal-content modal-sm">
+        <button class="close-modal" id="close-login-modal">&times;</button>
+        <h3>🔒 Espace Admin Educonsulting</h3>
+        <p>Entrez le code d'accès pour voir les inscriptions.</p>
+        <input type="password" id="admin-password" placeholder="Code d'accès" />
+        <p id="login-error" class="error-text hidden">Code incorrect.</p>
+        <button id="login-submit-btn" class="btn btn-primary btn-block">
+          Se connecter
+        </button>
+      </div>
+    </div>
+
+    <!-- Modale Tableau de bord Admin -->
+    <div id="admin-panel-modal" class="modal hidden">
+      <div class="modal-content modal-lg">
+        <button class="close-modal" id="close-panel-modal">&times;</button>
+        <div class="admin-header">
+          <h3>📊 Réponses de la Tombola (<span id="admin-total">0</span>)</h3>
+          <div class="admin-actions">
+            <select id="filter-destination">
+              <option value="ALL">Tous les pays</option>
+              <option value="France">France</option>
+              <option value="Canada">Canada</option>
+              <option value="Chine">Chine</option>
+              <option value="Belgique">Belgique</option>
+            </select>
+            <button id="draw-winner-btn" class="btn btn-gold btn-sm">
+              🎲 Tirer un gagnant
+            </button>
+          </div>
+        </div>
+
+        <div id="winner-banner" class="winner-banner hidden"></div>
+
+        <div class="table-responsive">
+          <table id="participants-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Nom & Prénom</th>
+                <th>Âge</th>
+                <th>Téléphone</th>
+                <th>Email</th>
+                <th>Pays</th>
+                <th>Diplôme</th>
+                <th>Motivation</th>
+              </tr>
+            </thead>
+            <tbody id="participants-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="script.js"></script>
+  </body>
+</html>
