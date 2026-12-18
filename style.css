@@ -1,18 +1,18 @@
-/* === VARIABLES COULEURS NOËL === */
+/* === VARIABLES COULEURS EDUCONSULTING === */
 :root {
-  --red-christmas: #b91c1c;
-  --red-dark: #881313;
-  --green-pine: #0f5132;
-  --green-dark: #093520;
-  --gold: #f5c542;
-  --gold-dark: #d4a017;
-  --white: #ffffff;
-  --bg-light: #f8f9fa;
-  --text-dark: #1f2937;
-  --text-muted: #6b7280;
-  --border: #e5e7eb;
+  --red-christmas: #1b2358;
+  --red-dark: #121840;
+  --green-pine: #1f6f78;
+  --green-dark: #154e54;
+  --gold: #f7f8fa;
+  --gold-dark: #dce2ec;
+  --white: #f7f8fa;
+  --bg-light: #f7f8fa;
+  --text-dark: #1b2358;
+  --text-muted: #5a6478;
+  --border: #d6dce8;
   --radius: 14px;
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  --shadow: 0 10px 30px rgba(27, 35, 88, 0.08);
 }
 
 * {
