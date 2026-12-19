@@ -207,14 +207,24 @@ if (drawWinnerBtn && winnerBanner) {
       return;
     }
 
-    const winner = pool[Math.floor(Math.random() * pool.length)];
-    const nomComplet =
-      [winner.nom, winner.prenom].filter(Boolean).join(" ") || "Participant";
-    const pays = winner.pays ?? winner.destination ?? "-";
+    const melange = [...pool].sort(() => Math.random() - 0.5);
+    const nbGagnants = Math.min(3, melange.length);
+    const winners = melange.slice(0, nbGagnants);
+
+    const listeHtml = winners
+      .map((winner, index) => {
+        const nomComplet =
+          [winner.nom, winner.prenom].filter(Boolean).join(" ") ||
+          "Participant";
+        const pays = winner.pays ?? winner.destination ?? "-";
+        return `<div>${index + 1}. <strong>${nomComplet}</strong> (${pays}) - ${winner.telephone ?? "-"}</div>`;
+      })
+      .join("");
 
     winnerBanner.innerHTML = `
-      🎉 <strong>Gagnant(e) :</strong> ${nomComplet} (${pays}) — ${winner.telephone ?? "-"}
-    `;
+  <div>🎉 <strong>Les ${nbGagnants} gagnant(s) :</strong></div>
+  ${listeHtml}
+`;
     winnerBanner.classList.remove("hidden");
   });
 }
@@ -224,3 +234,23 @@ startConfetti();
 updateCountdown();
 setInterval(updateCountdown, 1000);
 updateCountDisplay();
+
+// === FERMETURE AUTOMATIQUE DE LA TOMBOLA ===
+const dateFinTombola = new Date("2027-01-31T23:59:59").getTime();
+
+function verifierCloture() {
+  if (Date.now() > dateFinTombola) {
+    const form = document.querySelector("form");
+    if (form) {
+      form.innerHTML = `
+        <div style="text-align:center; padding: 30px 15px; background: #F7F8FA; border: 2px solid #1B2358; border-radius: 12px; color: #1B2358;">
+          <h3 style="margin-bottom: 10px;">⏳ La tombola est terminée !</h3>
+          <p>Cette promotion a pris fin le <strong>31 janvier 2027</strong>. Les inscriptions sont désormais closes.</p>
+          <p style="margin-top: 8px; font-size: 0.9rem; color: #1F6F78;">Merci à tous les participants. Les 3 gagnants seront contactés prochainement par Educonsulting.</p>
+        </div>
+      `;
+    }
+  }
+}
+
+verifierCloture();

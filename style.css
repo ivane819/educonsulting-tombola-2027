@@ -669,10 +669,37 @@ body {
   }
 
   .table-responsive,
-  table {
-    display: block;
+  .table-wrapper {
     width: 100%;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+  }
+
+  .table-wrapper table,
+  .table-responsive table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+}
+
+@media (max-width: 768px) {
+  .table-wrapper table,
+  .table-responsive table {
+    min-width: 780px;
+    font-size: 0.85rem;
+  }
+
+  .table-wrapper th,
+  .table-wrapper td,
+  .table-responsive th,
+  .table-responsive td {
+    padding: 8px 10px;
+    white-space: normal;
+    vertical-align: top;
+  }
+
+  .table-wrapper td:last-child,
+  .table-responsive td:last-child {
+    min-width: 240px;
   }
 }
